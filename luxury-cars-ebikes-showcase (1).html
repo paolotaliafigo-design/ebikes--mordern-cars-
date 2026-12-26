@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX MOBILITY | Luxury Cars & Advanced E-Bikes</title>
+  <style>
+    :root {
+      --bg-dark: #0b0d10;
+      --bg-card: #14181f;
+      --text-main: #f4f6f8;
+      --text-muted: #9aa4b2;
+      --accent: #d4af37;
+      --accent-hover: #f0c94d;
+      --border: #232934;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(11, 13, 16, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--text-main);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 2rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 6rem 5% 4rem;
+      text-align: center;
+      background: radial-gradient(circle at top, #1c222d 0%, var(--bg-dark) 70%);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 strong {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.7rem 1.8rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #0b0d10;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 5% 6rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .card-visual {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1b222c 0%, #10141a 100%);
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-price {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .specs-row {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 0;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .spec-item span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .btn-details {
+      margin-top: auto;
+      width: 100%;
+      padding: 0.85rem;
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-details:hover {
+      background: var(--accent);
+      color: #0b0d10;
+      font-weight: 600;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      max-width: 550px;
+      width: 100%;
+      padding: 2rem;
+      border-radius: 6px;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .modal-content h2 {
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .modal-content p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-list {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">APEX<span>MOBILITY</span></div>
+    <nav>
+      <a href="#fleet">Fleet</a>
+      <a href="#contact">Private Concierge</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Precision <strong>Luxury</strong> & Electric <strong>Agility</strong></h1>
+    <p>Explore our curated collection of bespoke grand tourers, hypercars, and carbon-fiber smart e-bikes engineered for modern performance.</p>
+    
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All Vehicles</button>
+      <button class="filter-btn" data-filter="car">Luxury Cars</button>
+      <button class="filter-btn" data-filter="ebike">Advanced E-Bikes</button>
+    </div>
+  </section>
+
+  <main class="container" id="fleet">
+    <div class="grid" id="vehicle-grid"></div>
+  </main>
+
+  <footer id="contact">
+    &copy; 2026 APEX MOBILITY SHOWCASE. All Rights Reserved.
+  </footer>
+
+  <div class="modal" id="specModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModal">&times;</button>
+      <h2 id="modalTitle">Vehicle Name</h2>
+      <p id="modalDesc">Description</p>
+      <ul class="modal-list" id="modalSpecs"></ul>
+      <button class="btn-details" onclick="alert('Concierge inquiry submitted!')">Request Private Viewing</button>
+    </div>
+  </div>
+
+  <script>
+    const inventory = [
+      {
+        id: 1,
+        category: "car",
+        badge: "Luxury Grand Tourer",
+        name: "Aurelia V12 Coupe",
+        price: "$285,000",
+        visualTag: "V12 GRAND TOURER",
+        stat1Label: "0-100 km/h",
+        stat1Value: "2.9 sec",
+        stat2Label: "Power",
+        stat2Value: "780 HP",
+        stat3Label: "Top Speed",
+        stat3Value: "340 km/h",
+        description: "Hand-assembled twin-turbo V12 grand tourer featuring active aerodynamics and bespoke Italian leather interior.",
+        fullSpecs: {
+          "Drivetrain": "All-Wheel Drive",
+          "Transmission": "8-Speed Dual-Clutch",
+          "Chassis": "Carbon-Aluminum Monocoque",
+          "Interior": "Full-Grain Nappa Leather & Titanium"
+        }
+      },
+      {
+        id: 2,
+        category: "ebike",
+        badge: "Carbon Hyper E-Bike",
+        name: "Veloce Carbon X1",
+        price: "$11,500",
+        visualTag: "CARBON HYPER E-BIKE",
+        stat1Label: "Range",
+        stat1Value: "160 km",
+        stat2Label: "Motor",
+        stat2Value: "750W Mid-Drive",
+        stat3Label: "Weight",
+        stat3Value: "16.8 kg",
+        description: "Ultralight monocoque carbon frame with integrated GPS telemetry, automatic electronic shifting, and regenerative braking.",
+        fullSpecs: {
+          "Frame": "Toray T1100 Carbon Fiber",
+          "Battery": "720Wh Integrated Samsung Cells",
+          "Connectivity": "5G eSIM, Anti-Theft GPS & App Lock",
+          "Brakes": "4-Piston Hydraulic Ceramic Discs"
+        }
+      },
+      {
+        id: 3,
+        category: "car",
+        badge: "All-Electric Flagship",
+        name: "Sovereign EV Limousine",
+        price: "$195,000",
+        visualTag: "ALL-ELECTRIC FLAGSHIP",
+        stat1Label: "Range",
+        stat1Value: "680 km",
+        stat2Label: "0-100 km/h",
+        stat2Value: "3.4 sec",
+        stat3Label: "Charging",
+        stat3Value: "10-80% in 18m",
+        description: "Whisper-quiet executive electric sedan equipped with Level 3 autonomous highway assist and rear lounge seating.",
+        fullSpecs: {
+          "Motors": "Tri-Motor Torque Vectoring",
+          "Suspension": "Predictive Air Ride",
+          "Audio": "32-Speaker 4D Spatial Sound",
+          "Architecture": "900V Ultra-Fast Charging"
+        }
+      },
+      {
+        id: 4,
+        category: "ebike",
+        badge: "All-Terrain Smart E-Bike",
+        name: "TerraPulse Enduro Pro",
+        price: "$8,900",
+        visualTag: "ALL-TERRAIN ENDURO E-BIKE",
+        stat1Label: "Torque",
+        stat1Value: "120 Nm",
+        stat2Label: "Range",
+        stat2Value: "140 km",
+        stat3Label: "Suspension",
+        stat3Value: "170mm Smart Air",
+        description: "Built for rugged mountain trails and urban sprints with AI-adaptive pedal assist and radar blind-spot alerts.",
+        fullSpecs: {
+          "Drivetrain": "Carbon Gates Belt + Pinion Gearbox",
+          "Safety": "Rear Millimeter-Wave Radar & Matrix LED",
+          "Display": "Sapphire Glass HUD",
+          "Waterproofing": "IP67 Rated Electronics"
+        }
+      }
+    ];
+
+    const grid = document.getElementById("vehicle-grid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const modal = document.getElementById("specModal");
+    const closeModal = document.getElementById("closeModal");
+
+    function renderCards(filter = "all") {
+      grid.innerHTML = "";
+      const filtered = filter === "all"
+        ? inventory
+        : inventory.filter(item => item.category === filter);
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-visual">${item.visualTag}</div>
+          <div class="card-body">
+            <span class="badge">${item.badge}</span>
+            <h3 class="card-title">${item.name}</h3>
+            <div class="card-price">${item.price}</div>
+            <div class="specs-row">
+              <div class="spec-item"><span>${item.stat1Label}</span>${item.stat1Value}</div>
+              <div class="spec-item"><span>${item.stat2Label}</span>${item.stat2Value}</div>
+              <div class="spec-item"><span>${item.stat3Label}</span>${item.stat3Value}</div>
+            </div>
+            <button class="btn-details" onclick="openModal(${item.id})">View Specifications</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(id) {
+      const item = inventory.find(v => v.id === id);
+      if (!item) return;
+
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalDesc").textContent = item.description;
+
+      const specsList = document.getElementById("modalSpecs");
+      specsList.innerHTML = Object.entries(item.fullSpecs)
+        .map(([key, val]) => `<li><strong>${key}</strong><span>${val}</span></li>`)
+        .join("");
+
+      modal.classList.add("open");
+    }
+
+    closeModal.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCards(btn.dataset.filter);
+      });
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
